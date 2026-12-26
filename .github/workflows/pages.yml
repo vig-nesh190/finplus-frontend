@@ -16,21 +16,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     permissions:
-      contents: write
+      contents: read
       pages: write
       id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-      - name: Import the initial source upload
-        if: hashFiles('finplus-source.zip') != ''
-        run: |
-          unzip -q finplus-source.zip
-          git rm finplus-source.zip
-          git add -- .gitignore angular.json package.json package-lock.json tsconfig.json src
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import FinPlus Angular source'
-          git push origin HEAD:main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
