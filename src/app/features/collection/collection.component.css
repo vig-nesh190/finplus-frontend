@@ -1,0 +1,9 @@
+:host {
+  display: contents;
+}
+.kpi {
+  margin: 0;
+}
+.table-actions {
+  margin-inline-start: auto;
+}

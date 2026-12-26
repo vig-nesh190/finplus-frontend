@@ -1,0 +1,137 @@
+<main class="view" id="view">
+  <section class="banner"
+    ><span class="hang"
+      ><svg class="ic" aria-hidden="true"><use href="#i-layers" /></svg></span
+    ><div
+      ><h2>Chit funds</h2
+      ><p>{{ groups.length }} groups running, next auction on {{ nextAuction }}</p></div
+    ><div class="actions"
+      ><button class="btn pri" data-act="auction"
+        ><svg class="ic" aria-hidden="true"><use href="#i-gavel" /></svg>Record auction</button
+      ></div
+    ></section
+  ><div class="groups" role="group" aria-label="Chit groups">
+    @for (c of groups; track c.id) {
+      <button
+        class="card group"
+        data-act="group"
+        [attr.data-id]="c.id"
+        [attr.aria-pressed]="c.id === selectedGroup"
+        ><span class="top"
+          ><b>{{ c.name }}</b
+          ><span class="small muted">{{ c.id }}</span></span
+        ><span class="val num">{{ money(c.inst) }} <span class="small muted">a month</span></span
+        ><span class="group-progress"
+          ><div class="bar" [style.--v]="(paid(c) / c.size) * 100 + '%'"><i></i></div
+          ><span class="small muted num"
+            >{{ paid(c) }} of {{ c.size }} paid, auction on {{ date(c.auction) }}</span
+          ></span
+        ></button
+      >
+    }
+  </div>
+  <section class="card"
+    ><header id="chit-head"
+      ><div
+        ><h2>{{ current.name }}</h2
+        ><p
+          >Month {{ current.month }} of {{ current.size }}, {{ money(current.value) }} chit value</p
+        ></div
+      ><span class="badge ok">Active</span></header
+    ><div id="tabs-chit"
+      ><div class="tabs" role="tablist" aria-label="Chit group">
+        @for (tab of state.tabs; track tab[0]) {
+          <button
+            role="tab"
+            data-act="tab"
+            data-id="chit"
+            [attr.data-t]="tab[0]"
+            [attr.aria-selected]="state.tab === tab[0]"
+            [tabIndex]="state.tab === tab[0] ? 0 : -1"
+          >
+            @if (tab[1] != null && tabDot(tab[0]); as tone) {
+              <i [class]="tone"></i>
+            }
+            {{ tab[0] }}
+            @if (tab[1] != null) {
+              <span class="num">{{ tab[1] }}</span>
+            }
+          </button>
+        }
+      </div></div
+    ><div id="t-chit" style="padding-top: 0">
+      @if (state.tab === 'Details') {
+        <dl class="facts">
+          @for (fact of facts; track fact[0]) {
+            <div
+              ><dt>{{ fact[0] }}</dt
+              ><dd class="num">{{ fact[1] }}</dd></div
+            >
+          }
+        </dl>
+      } @else {
+        <finplus-data-table tableId="chit" [cell]="cell" /><ng-template
+          #cell
+          let-row
+          let-column="column"
+          let-text="text"
+        >
+          @switch (column) {
+            @case ('n') {
+              <button class="who" data-act="cust" [attr.data-id]="row.cust"
+                ><span class="av" [class.b]="isAlternate(row.cust)" aria-hidden="true">{{
+                  avatar(row.cust)
+                }}</span
+                ><span
+                  ><b>{{ person(row.cust).name }}</b
+                  ><small>{{ person(row.cust).area }}</small></span
+                ></button
+              >
+            }
+            @case ('w') {
+              @if (state.tab === 'Auctions') {
+                <button class="who" data-act="cust" [attr.data-id]="row.cust"
+                  ><span class="av" [class.b]="isAlternate(row.cust)" aria-hidden="true">{{
+                    avatar(row.cust)
+                  }}</span
+                  ><span
+                    ><b>{{ person(row.cust).name }}</b
+                    ><small>{{ person(row.cust).area }}</small></span
+                  ></button
+                >
+              } @else if (prize(row.cust)) {
+                Won in month {{ prize(row.cust)?.month }}
+              } @else {
+                <span class="muted">Not yet</span>
+              }
+            }
+            @case ('s') {
+              <span
+                class="badge"
+                [class.ok]="row.paid" [class.wait]="!row.paid"
+                >{{ row.paid ? 'Paid' : 'Pending' }}</span
+              >
+            }
+            @case ('x') {
+              @if (!row.paid) {
+                <div class="row-act"
+                  ><button
+                    class="btn soft sm"
+                    data-act="chit-pay"
+                    [attr.data-m]="current.members.indexOf(row)"
+                    attr.aria-label="Mark {{ person(row.cust).name }} as paid"
+                    >Mark paid</button
+                  ></div
+                >
+              }
+            }
+            @default {
+              {{ text }}
+            }
+          }
+        </ng-template>
+      }
+    </div></section
+  ></main
+>
+

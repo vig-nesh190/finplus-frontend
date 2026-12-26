@@ -1,0 +1,9 @@
+:host {
+  display: contents;
+}
+.line.spaced {
+  gap: 1.4rem;
+}
+.empty {
+  padding: 1rem;
+}

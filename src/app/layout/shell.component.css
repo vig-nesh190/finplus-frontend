@@ -1,0 +1,28 @@
+:host {
+  display: contents;
+}
+
+.sidebar {
+  --sb: #191a1e;
+  --sb-ink: #f3f2f5;
+  --sb-2: #b9bbc5;
+  --sb-ic: #c1c3ce;
+  --sb-tile: transparent;
+  --sb-hover: #27282d;
+  --sb-line: #3e4048;
+  --sb-on: #352a18;
+  --sb-on-ink: #fff9ef;
+  --sb-logo: #faf9fc;
+  --sb-plus: var(--sb-logo);
+  --sb-edge: #303137;
+  --sb-accent: #eeb34e;
+  --sb-count: #efc36b;
+  --sb-count-bg: #392e1e;
+  --sb-ring-center: var(--sb-hover);
+}
+
+:host-context([data-theme='dark']) .sidebar {
+  --sb: #141519;
+  --sb-hover: #22232a;
+  --sb-edge: #2b2d34;
+}

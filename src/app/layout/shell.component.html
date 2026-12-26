@@ -1,0 +1,104 @@
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="sb-top">
+      <a class="logo" href="#dashboard" aria-label="FinPlus dashboard"
+        ><svg aria-hidden="true"><use href="#logo" /></svg><span>Fin<b>Plus</b></span></a
+      >
+      <button class="sb-btn" data-act="side" aria-label="Shrink or expand menu"
+        ><svg class="ic" aria-hidden="true"><use href="#i-chevrons-left" /></svg
+      ></button>
+    </div>
+    <button class="sb-find" data-act="find" aria-label="Search"
+      ><svg class="ic" aria-hidden="true"><use href="#i-search" /></svg><span>Search</span
+      ><kbd>/</kbd></button
+    >
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <a class="target" id="target" href="#collection"></a>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <button class="icon-btn back" data-act="back" aria-label="Back to dashboard"
+        ><svg class="ic" aria-hidden="true"><use href="#i-arrow-left" /></svg
+      ></button>
+      <h1 id="title"></h1>
+      <p class="crumb" id="crumb"></p>
+      <button class="btn pri d-only" data-act="new"
+        ><svg class="ic" aria-hidden="true"><use href="#i-plus" /></svg>New</button
+      >
+      <button class="icon-btn m-only" data-act="find" aria-label="Search"
+        ><svg class="ic" aria-hidden="true"><use href="#i-search" /></svg
+      ></button>
+      <button
+        class="icon-btn d-only"
+        data-act="theme"
+        aria-label="Light or dark theme"
+        data-tip="Light or dark"
+        ><svg class="ic" aria-hidden="true"><use href="#i-moon" /></svg
+      ></button>
+      <button class="icon-btn d-only" data-act="full" aria-label="Full screen" data-tip="Full screen"
+        ><svg class="ic" aria-hidden="true"><use href="#i-maximize" /></svg
+      ></button>
+      <a class="icon-btn d-only" href="#settings" aria-label="Settings" data-tip="Settings"
+        ><svg class="ic" aria-hidden="true"><use href="#i-palette" /></svg
+      ></a>
+      <div class="pop">
+        <button
+          class="icon-btn"
+          data-act="menu"
+          aria-expanded="false"
+          aria-controls="notes"
+          aria-label="Notifications"
+          ><svg class="ic" aria-hidden="true"><use href="#i-bell" /></svg><i class="dot"></i
+        ></button>
+        <div class="menu wide" id="notes" hidden></div>
+      </div>
+      <div class="pop">
+        <button
+          class="me"
+          data-act="menu"
+          aria-expanded="false"
+          aria-controls="meMenu"
+          aria-label="Account"
+          ><span class="av me-av">AD</span
+          ><span class="me-name"><small class="muted" id="hi"></small><b>Admin</b></span></button
+        >
+        <div class="menu" id="meMenu" hidden
+          ><a href="#settings"
+            ><svg class="ic" aria-hidden="true"><use href="#i-palette" /></svg>Settings</a
+          ><button data-act="logout"
+            ><svg class="ic" aria-hidden="true"><use href="#i-log-out" /></svg>Log out</button
+          ></div
+        >
+      </div>
+    </header>
+    <router-outlet />
+  </div>
+
+  <!-- bottom tabs, phones only -->
+  <nav class="tabbar" aria-label="Main, phone">
+    <a href="#dashboard"
+      ><span class="pill"
+        ><svg class="ic" aria-hidden="true"><use href="#i-house" /></svg></span
+      >Home</a
+    >
+    <a href="#collection"
+      ><span class="pill"
+        ><svg class="ic" aria-hidden="true"><use href="#i-wallet" /></svg></span
+      >Collect<span class="n num" id="tabDue"></span
+    ></a>
+    <button class="fab" data-act="new" aria-label="Add new"
+      ><svg class="ic" aria-hidden="true"><use href="#i-plus" /></svg
+    ></button>
+    <a href="#loans"
+      ><span class="pill"
+        ><svg class="ic" aria-hidden="true"><use href="#i-hand-coins" /></svg></span
+      >Loans</a
+    >
+    <button id="moreTab" data-act="more"
+      ><span class="pill"
+        ><svg class="ic" aria-hidden="true"><use href="#i-layout-grid" /></svg></span
+      >More</button
+    >
+  </nav>
+</div>

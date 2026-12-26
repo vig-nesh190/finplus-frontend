@@ -1,0 +1,168 @@
+<main class="view" id="view">
+  <section class="banner"
+    ><span class="hang"
+      ><svg class="ic" aria-hidden="true"><use href="#i-wallet" /></svg></span
+    ><div
+      ><h2>Daily collection</h2><p>Take today's loan dues and chit instalments, by cash or UPI.</p></div
+    ></section
+  >
+  <div class="kpis">
+    <dl class="kpi navy"
+      ><span class="t"
+        ><svg class="ic" aria-hidden="true"><use href="#i-calendar-check" /></svg></span
+      ><dt>Due today</dt><dd class="num">{{ money(totals.t) }}</dd
+      ><p>{{ dues.length }} entries</p></dl
+    >
+    <dl class="kpi"
+      ><span class="t"
+        ><svg class="ic" aria-hidden="true"><use href="#i-circle-check" /></svg></span
+      ><dt>Collected</dt><dd class="num">{{ money(totals.g) }}</dd
+      ><p>{{ totals.p }}% of today's dues</p></dl
+    >
+    <dl class="kpi sky"
+      ><span class="t"
+        ><svg class="ic" aria-hidden="true"><use href="#i-banknote" /></svg></span
+      ><dt>Cash in hand</dt><dd class="num">{{ money(received('Cash')) }}</dd
+      ><p>to hand over</p></dl
+    >
+    <dl class="kpi navy"
+      ><span class="t"
+        ><svg class="ic" aria-hidden="true"><use href="#i-smartphone" /></svg></span
+      ><dt>UPI</dt><dd class="num">{{ money(received('UPI')) }}</dd
+      ><p>received in bank</p></dl
+    >
+  </div>
+  <section class="card"
+    ><div id="tabs-due"
+      ><div class="tabs" role="tablist" aria-label="Collection status">
+        @for (tab of state.tabs; track tab[0]) {
+          <button
+            role="tab"
+            data-act="tab"
+            data-id="due"
+            [attr.data-t]="tab[0]"
+            [attr.aria-selected]="state.tab === tab[0]"
+            [tabIndex]="state.tab === tab[0] ? 0 : -1"
+          >
+            @if (tab[1] != null && tabDot(tab[0]); as tone) {
+              <i [class]="tone"></i>
+            }
+            {{ tab[0] }}
+            @if (tab[1] != null) {
+              <span class="num">{{ tab[1] }}</span>
+            }
+          </button>
+        }
+      </div></div
+    >
+    <div class="tools"
+      ><div class="search"
+        ><svg class="ic" aria-hidden="true"><use href="#i-search" /></svg
+        ><input
+          type="search"
+          data-q="due"
+          [value]="filters.q"
+          placeholder="Search name or loan number"
+          aria-label="Search name or loan number" /></div
+      ><select class="input" data-area="due" aria-label="Area"
+        ><option value="">All areas</option>
+        @for (area of areas; track area) {
+          <option [selected]="filters.area === area">{{ area }}</option>
+        }</select
+      ><div class="table-actions actions"
+        ><div class="pop cols-pop"
+          ><button
+            class="btn line"
+            data-act="cols"
+            data-id="due"
+            aria-expanded="false"
+            aria-controls="cols-due"
+            ><svg class="ic" aria-hidden="true"><use href="#i-columns-3" /></svg>Columns</button
+          ><div class="menu" id="cols-due" hidden></div
+        ></div>
+        <div class="pills view-sw" role="radiogroup" aria-label="View"
+          ><label
+            ><input
+              type="radio"
+              name="view-due"
+              data-view="due"
+              value=""
+              [checked]="!filters.grid"
+            /><svg class="ic" aria-hidden="true"><use href="#i-table-2" /></svg>Table</label
+          ><label
+            ><input
+              type="radio"
+              name="view-due"
+              data-view="due"
+              value="1"
+              [checked]="filters.grid"
+            /><svg class="ic" aria-hidden="true"><use href="#i-layout-grid" /></svg>Grid</label
+          ></div
+        ><button class="btn line" data-act="csv" data-id="due"
+          ><svg class="ic" aria-hidden="true"><use href="#i-download" /></svg
+          ><span class="d-only">Export</span></button
+        ></div
+      ></div
+    >
+    <div id="t-due"
+      ><finplus-data-table tableId="due" [cell]="cell" /><ng-template
+        #cell
+        let-row
+        let-column="column"
+        let-text="text"
+      >
+        @switch (column) {
+          @case ('c') {
+            <button class="who" data-act="cust" [attr.data-id]="row.cust"
+              ><span class="av" [class.b]="isAlternate(row.cust)" aria-hidden="true">{{
+                avatar(row.cust)
+              }}</span
+              ><span
+                ><b>{{ person(row.cust).name }}</b
+                ><small>{{ person(row.cust).area }}</small></span
+              ></button
+            >
+          }
+          @case ('t') {
+            <span class="tag" [class.chit]="row.type === 'Chit'">{{ row.type }}</span>
+          }
+          @case ('s') {
+            <span
+              class="badge"
+              [class.ok]="rowStatus(row) === 'Collected'" [class.wait]="rowStatus(row) !== 'Collected'"
+              >{{ rowStatus(row) }}</span
+            >
+          }
+          @case ('x') {
+            @if (row.got >= row.due) {
+              <div class="pay num"
+                ><b style="font-weight: 600">{{ money(row.got) }}</b></div
+              >
+            } @else {
+              <form class="pay" data-form="pay" [attr.data-id]="row.key" novalidate
+                ><div class="fix"
+                  ><span>₹</span
+                  ><input
+                    class="input sm num"
+                    name="amt"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    [value]="row.due - row.got"
+                    attr.aria-label="Amount from {{ person(row.cust).name }}" /></div
+                ><select class="input sm" name="mode" aria-label="Payment mode"
+                  ><option>Cash</option
+                  ><option>UPI</option></select
+                ><button class="btn pri sm">Collect</button></form
+              >
+            }
+          }
+          @default {
+            {{ text }}
+          }
+        }
+      </ng-template></div
+    ></section
+  ></main
+>
+

@@ -1,0 +1,142 @@
+<main class="view" id="view">
+  <section class="banner"
+    ><span class="hang"
+      ><svg class="ic" aria-hidden="true"><use href="#i-hand-coins" /></svg></span
+    ><div
+      ><h2>Loans</h2><p>{{ summary }}</p></div
+    ><div class="actions"
+      ><a class="btn pri" href="#new-loan"
+        ><svg class="ic" aria-hidden="true"><use href="#i-plus" /></svg>New loan</a
+      ></div
+    ></section
+  ><section class="card">
+    <div id="tabs-loan"
+      ><div class="tabs" role="tablist" aria-label="Loan status">
+        @for (tab of state.tabs; track tab[0]) {
+          <button
+            role="tab"
+            data-act="tab"
+            data-id="loan"
+            [attr.data-t]="tab[0]"
+            [attr.aria-selected]="state.tab === tab[0]"
+            [tabIndex]="state.tab === tab[0] ? 0 : -1"
+          >
+            @if (tab[1] != null && tabDot(tab[0]); as tone) {
+              <i [class]="tone"></i>
+            }
+            {{ tab[0] }}
+            @if (tab[1] != null) {
+              <span class="num">{{ tab[1] }}</span>
+            }
+          </button>
+        }
+      </div></div
+    ><div class="tools"
+      ><div class="search"
+        ><svg class="ic" aria-hidden="true"><use href="#i-search" /></svg
+        ><input
+          type="search"
+          data-q="loan"
+          [value]="filters.q"
+          placeholder="Search name or loan number"
+          aria-label="Search name or loan number" /></div
+      ><select class="input" data-area="loan" aria-label="Area"
+        ><option value="">All areas</option>
+        @for (area of areas; track area) {
+          <option [selected]="filters.area === area">{{ area }}</option>
+        }</select
+      ><div class="table-actions actions"
+        ><div class="pop cols-pop"
+          ><button
+            class="btn line"
+            data-act="cols"
+            data-id="loan"
+            aria-expanded="false"
+            aria-controls="cols-loan"
+            ><svg class="ic" aria-hidden="true"><use href="#i-columns-3" /></svg>Columns</button
+          ><div class="menu" id="cols-loan" hidden></div
+        ></div>
+        <div class="pills view-sw" role="radiogroup" aria-label="View"
+          ><label
+            ><input
+              type="radio"
+              name="view-loan"
+              data-view="loan"
+              value=""
+              [checked]="!filters.grid"
+            /><svg class="ic" aria-hidden="true"><use href="#i-table-2" /></svg>Table</label
+          ><label
+            ><input
+              type="radio"
+              name="view-loan"
+              data-view="loan"
+              value="1"
+              [checked]="filters.grid"
+            /><svg class="ic" aria-hidden="true"><use href="#i-layout-grid" /></svg>Grid</label
+          ></div
+        ><button class="btn line" data-act="csv" data-id="loan"
+          ><svg class="ic" aria-hidden="true"><use href="#i-download" /></svg
+          ><span class="d-only">Export</span></button
+        ></div
+      ></div
+    ><div id="t-loan"
+      ><finplus-data-table tableId="loan" [cell]="cell" /><ng-template
+        #cell
+        let-row
+        let-column="column"
+        let-text="text"
+      >
+        @switch (column) {
+          @case ('c') {
+            <button class="who" data-act="cust" [attr.data-id]="row.cust"
+              ><span class="av" [class.b]="isAlternate(row.cust)" aria-hidden="true">{{
+                avatar(row.cust)
+              }}</span
+              ><span
+                ><b>{{ person(row.cust).name }}</b
+                ><small>{{ row.id }}</small></span
+              ></button
+            >
+          }
+          @case ('d') {
+            <span class="nw"
+              >{{ money(row.due) }} <span class="muted small">{{ row.freq.toLowerCase() }}</span></span
+            >
+          }
+          @case ('g') {
+            <div class="prog num"
+              ><div
+                class="bar"
+                [class.red]="rowStatus(row) === 'Overdue'"
+                [style.--v]="repaid(row) + '%'"
+                ><i></i></div
+              ><span>{{ repaid(row) }}%</span></div
+            >
+          }
+          @case ('s') {
+            <span
+              class="badge"
+              [class.ok]="rowStatus(row) === 'Active'" [class.off]="rowStatus(row) === 'Closed'" [class.bad]="rowStatus(row) === 'Overdue'"
+              >{{ rowStatus(row) }}</span
+            >
+          }
+          @case ('x') {
+            <div class="row-act"
+              ><button
+                class="btn ghost sm"
+                data-act="loan"
+                [attr.data-id]="row.id"
+                attr.aria-label="Details of loan {{ row.id }}"
+                >Details</button
+              ></div
+            >
+          }
+          @default {
+            {{ text }}
+          }
+        }
+      </ng-template></div
+    ></section
+  ></main
+>
+

@@ -1,0 +1,329 @@
+<main class="view" id="view">
+  <section class="banner"
+    ><span class="hang"
+      ><svg class="ic" aria-hidden="true"><use href="#i-palette" /></svg></span
+    ><div
+      ><h2>Settings</h2
+      ><p>Choose how FinPlus looks. Changes show at once and stay on this device.</p></div
+    ><div class="actions"
+      ><button class="btn glass" data-act="look-reset"
+        ><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw" /></svg>Reset to default</button
+      ></div
+    ></section
+  >
+  <div class="setcols"
+    ><div class="stack">
+      <section class="card"
+        ><header><h2>Theme</h2></header
+        ><div class="body"
+          ><div class="set"
+            ><span class="lab" id="o-theme">Colour mode</span
+            ><div class="opts" role="radiogroup" aria-labelledby="o-theme"
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-theme"
+                  data-look="theme"
+                  value="light"
+                  [checked]="preferences.theme === 'light'"
+                /><span class="pv"
+                  ><div class="mini" style=""><i></i><i></i><i></i></div></span
+                >Light</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-theme"
+                  data-look="theme"
+                  value="dark"
+                  [checked]="preferences.theme === 'dark'"
+                /><span class="pv"
+                  ><div class="mini dark" style=""><i></i><i></i><i></i></div></span
+                >Dark</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-theme"
+                  data-look="theme"
+                  value="system"
+                  [checked]="preferences.theme === 'system'"
+                /><span class="pv"
+                  ><div class="mini half" style=""><i></i><i></i><i></i></div></span
+                >Same as device</label
+              ></div
+            ></div
+          ></div
+        ></section
+      >
+      <section class="card"
+        ><header><h2>Sidebar and header</h2></header
+        ><div class="body">
+          <div class="set d-only"
+            ><span class="lab" id="o-nav">Menu position</span
+            ><div class="opts" role="radiogroup" aria-labelledby="o-nav"
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-nav"
+                  data-look="nav"
+                  value="side"
+                  [checked]="preferences.nav === 'side'"
+                /><span class="pv"
+                  ><div class="mini" style=""><i></i><i></i><i></i></div></span
+                >Left side</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-nav"
+                  data-look="nav"
+                  value="top"
+                  [checked]="preferences.nav === 'top'"
+                /><span class="pv"
+                  ><div class="mini top" style=""><i></i><i></i><i></i></div></span
+                >Top</label
+              ></div
+            ></div
+          >
+          <div class="set"
+            ><span class="lab" id="o-head">Header</span
+            ><div class="opts" role="radiogroup" aria-labelledby="o-head"
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-head"
+                  data-look="head"
+                  value="clear"
+                  [checked]="preferences.head === 'clear'"
+                /><span class="pv"
+                  ><div class="mini clear" style=""><i></i><i></i><i></i></div></span
+                >Clear</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-head"
+                  data-look="head"
+                  value="solid"
+                  [checked]="preferences.head === 'solid'"
+                /><span class="pv"
+                  ><div class="mini" style=""><i></i><i></i><i></i></div></span
+                >Solid</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-head"
+                  data-look="head"
+                  value="navy"
+                  [checked]="preferences.head === 'navy'"
+                /><span class="pv"
+                  ><div class="mini" style="--mh: linear-gradient(90deg, #012a54, #1b8faa)"
+                    ><i></i><i></i><i></i></div></span
+                >Colour</label
+              ></div
+            ></div
+          ></div
+        ></section
+      >
+      <section class="card"
+        ><header><h2>Forms and buttons</h2></header
+        ><div class="body">
+          <div class="set"
+            ><span class="lab" id="o-input">Input style</span
+            ><div class="opts" role="radiogroup" aria-labelledby="o-input"
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-input"
+                  data-look="input"
+                  value="outline"
+                  [checked]="preferences.input === 'outline'"
+                /><span class="pv"><span class="demo-in">Name</span></span
+                >Outline</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-input"
+                  data-look="input"
+                  value="fill"
+                  [checked]="preferences.input === 'fill'"
+                /><span class="pv"><span class="demo-in fill">Name</span></span
+                >Filled</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-input"
+                  data-look="input"
+                  value="line"
+                  [checked]="preferences.input === 'line'"
+                /><span class="pv"><span class="demo-in line">Name</span></span
+                >Underline</label
+              ></div
+            ></div
+          >
+          <div class="set"
+            ><span class="lab" id="o-btn">Button style</span
+            ><div class="opts" role="radiogroup" aria-labelledby="o-btn"
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-btn"
+                  data-look="btn"
+                  value="grad"
+                  [checked]="preferences.btn === 'grad'"
+                /><span class="pv"><span class="demo-b">Save</span></span
+                >Gradient</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-btn"
+                  data-look="btn"
+                  value="solid"
+                  [checked]="preferences.btn === 'solid'"
+                /><span class="pv"><span class="demo-b solid">Save</span></span
+                >Navy</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-btn"
+                  data-look="btn"
+                  value="raised"
+                  [checked]="preferences.btn === 'raised'"
+                /><span class="pv"><span class="demo-b raised">Save</span></span
+                >Raised</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-btn"
+                  data-look="btn"
+                  value="soft"
+                  [checked]="preferences.btn === 'soft'"
+                /><span class="pv"><span class="demo-b soft">Save</span></span
+                >Soft</label
+              ></div
+            ></div
+          >
+          <div class="set"
+            ><span class="lab" id="o-corner">Corners</span
+            ><div class="opts" role="radiogroup" aria-labelledby="o-corner"
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-corner"
+                  data-look="corner"
+                  value="round"
+                  [checked]="preferences.corner === 'round'"
+                /><span class="pv"><span class="demo-c rounded"></span></span>Rounded</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-corner"
+                  data-look="corner"
+                  value="pill"
+                  [checked]="preferences.corner === 'pill'"
+                /><span class="pv"><span class="demo-c pill"></span></span>Pill</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-corner"
+                  data-look="corner"
+                  value="square"
+                  [checked]="preferences.corner === 'square'"
+                /><span class="pv"><span class="demo-c square"></span></span>Square</label
+              ></div
+            ></div
+          >
+          <div class="set"
+            ><span class="lab" id="o-density">Table rows</span
+            ><div class="opts" role="radiogroup" aria-labelledby="o-density"
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-density"
+                  data-look="density"
+                  value="comfort"
+                  [checked]="preferences.density === 'comfort'"
+                /><span class="pv"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-list" /></svg></span
+                >Comfortable</label
+              ><label class="opt"
+                ><input
+                  type="radio"
+                  name="o-density"
+                  data-look="density"
+                  value="compact"
+                  [checked]="preferences.density === 'compact'"
+                /><span class="pv"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-rows-3" /></svg></span
+                >Compact</label
+              ></div
+            ></div
+          ></div
+        ></section
+      >
+      <section class="card"
+        ><header
+          ><div><h2>Splash animation</h2><p>Plays after login, before the dashboard</p></div
+          ><button class="btn line sm" data-act="splash">Play now</button
+          ><label class="tick"
+            ><input
+              class="sw"
+              type="checkbox"
+              data-look="splash"
+              [checked]="preferences.splash === 'on'"
+            /><span class="sr">Show splash after login</span></label
+          ></header
+        ></section
+      >
+    </div>
+    <section class="card try"
+      ><header><h2>Try it here</h2></header
+      ><div class="body stack">
+        <div class="f" data-f="t1"
+          ><label for="f-t1">Customer name</label
+          ><input
+            class="input"
+            id="f-t1"
+            name="t1"
+            aria-describedby="m-t1"
+            placeholder="Full name"
+            autocomplete="off" /><span class="msg" id="m-t1" data-hint=""></span
+        ></div>
+        <div class="f" data-f="t2"
+          ><label for="f-t2">Loan amount</label
+          ><div class="fix"
+            ><span>₹</span
+            ><input
+              class="input"
+              id="f-t2"
+              name="t2"
+              aria-describedby="m-t2"
+              type="number"
+              value="10000" /></div
+          ><span class="msg" id="m-t2" data-hint=""></span
+        ></div>
+        <div class="f" data-f="t3"
+          ><label for="f-t3">Area</label
+          ><select class="input" id="f-t3"
+            ><option>Gandhi Nagar</option
+            ><option>Anna Nagar</option
+            ><option>Market Street</option
+            ><option>Temple Street</option
+            ><option>Bus Stand Road</option
+            ><option>KK Nagar</option></select
+          ><span class="msg" id="m-t3" data-hint=""></span
+        ></div>
+        <div class="pills" role="radiogroup" aria-label="Example"
+          ><label><input type="radio" name="tt" checked />Daily</label
+          ><label><input type="radio" name="tt" />Weekly</label></div
+        >
+        <label class="tick"><input type="checkbox" checked />Send SMS receipt</label>
+        <div class="line"
+          ><span class="badge ok">Active</span><span class="badge wait">Pending</span
+          ><span class="badge bad">Overdue</span></div
+        >
+        <div class="actions"
+          ><button class="btn pri" data-act="demo-toast">Save</button
+          ><button class="btn line" data-act="demo-modal">Cancel</button></div
+        ></div
+      ></section
+    ></div
+  ></main
+>

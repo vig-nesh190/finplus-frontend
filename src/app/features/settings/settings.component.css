@@ -1,0 +1,12 @@
+:host {
+  display: contents;
+}
+.demo-c.rounded {
+  border-radius: 0.7rem;
+}
+.demo-c.pill {
+  border-radius: 9rem;
+}
+.demo-c.square {
+  border-radius: 0.2rem;
+}

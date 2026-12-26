@@ -1,0 +1,32 @@
+:host {
+  display: contents;
+}
+.kpi {
+  margin: 0;
+}
+.hero .chip {
+  margin-bottom: 0.7rem;
+}
+.legend {
+  margin-bottom: 1rem;
+}
+.cols > .stack {
+  align-content: start;
+}
+.list b {
+  font-weight: 600;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.25rem;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 91% 34%, rgba(123, 219, 231, .3), transparent 39%),
+    linear-gradient(180deg, rgba(2, 20, 41, .68), transparent 48%, rgba(4, 22, 43, .22)),
+    linear-gradient(100deg, #0c2a48 3%, #164367 59%, #286b82);
+  box-shadow: inset 0 1px rgba(159, 221, 239, .18);
+}

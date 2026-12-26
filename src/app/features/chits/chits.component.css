@@ -1,0 +1,13 @@
+:host {
+  display: contents;
+}
+.facts {
+  padding: 1.15rem;
+}
+.val .small {
+  font-weight: 400;
+}
+.group-progress {
+  display: grid;
+  gap: 0.4rem;
+}

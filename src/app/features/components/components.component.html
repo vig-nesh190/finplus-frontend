@@ -1,0 +1,228 @@
+<main class="view" id="view">
+  <section class="banner"
+    ><span class="hang"
+      ><svg class="ic" aria-hidden="true"><use href="#i-blocks" /></svg></span
+    ><div><h2>Components</h2><p>Every button, tab, input and popup used in FinPlus.</p></div></section
+  ><div class="kit">
+    <section class="card"
+      ><header
+        ><div><h2>Buttons</h2></div></header
+      ><div class="body"
+        ><div class="line"
+          ><button class="btn pri">Primary</button><button class="btn navy">Navy</button
+          ><button class="btn line">Outline</button><button class="btn soft">Soft</button
+          ><button class="btn ghost">Text</button><button class="btn red">Delete</button></div
+        >
+        <div class="line"
+          ><button class="btn pri"
+            ><svg class="ic" aria-hidden="true"><use href="#i-plus" /></svg>With icon</button
+          ><button class="btn pri" aria-busy="true"><span class="spin"></span>Saving…</button
+          ><button class="btn pri" disabled>Disabled</button
+          ><button class="icon-btn" aria-label="Print" data-tip="Icon button"
+            ><svg class="ic" aria-hidden="true"><use href="#i-printer" /></svg></button
+        ></div>
+        <div class="line"
+          ><button class="btn pri sm">Small</button><button class="btn pri">Medium</button
+          ><button class="btn pri lg">Large</button></div
+        ></div
+      ></section
+    >
+    <section class="card"
+      ><header
+        ><div><h2>Tabs</h2></div></header
+      ><div class="body"
+        ><div
+          ><div
+            ><div class="tabs" role="tablist" aria-label="Example tabs"
+              ><button
+                role="tab"
+                data-act="tab"
+                data-id="demo"
+                data-t="Overview"
+                [attr.aria-selected]="selectedTab === 'Overview'"
+                [tabIndex]="selectedTab === 'Overview' ? 0 : -1"
+                >Overview</button
+              ><button
+                role="tab"
+                data-act="tab"
+                data-id="demo"
+                data-t="Loans"
+                [attr.aria-selected]="selectedTab === 'Loans'"
+                [tabIndex]="selectedTab === 'Loans' ? 0 : -1"
+                >Loans<span class="num">3</span></button
+              ><button
+                role="tab"
+                data-act="tab"
+                data-id="demo"
+                data-t="Payments"
+                [attr.aria-selected]="selectedTab === 'Payments'"
+                [tabIndex]="selectedTab === 'Payments' ? 0 : -1"
+                >Payments<span class="num">12</span></button
+              ></div
+            ></div
+          ><p id="t-demo" style="padding-top: 0.9rem" class="muted">{{ tabMessage }}</p></div
+        >
+        <div
+          ><div class="pills" role="radiogroup" aria-label="Example switch"
+            ><label><input type="radio" name="pd" checked />Daily</label
+            ><label><input type="radio" name="pd" />Weekly</label
+            ><label><input type="radio" name="pd" />Monthly</label></div
+          ></div
+        ></div
+      ></section
+    >
+    <section class="card"
+      ><header
+        ><div><h2>Inputs</h2></div></header
+      ><div class="body"
+        ><div class="grid2"
+          ><div class="f" data-f="k1"
+            ><label for="f-k1">Text</label
+            ><input
+              class="input"
+              id="f-k1"
+              name="k1"
+              aria-describedby="m-k1"
+              placeholder="Customer name" /><span class="msg" id="m-k1" data-hint=""></span></div
+          ><div class="f" data-f="k2"
+            ><label for="f-k2">Amount</label
+            ><div class="fix"
+              ><span>₹</span
+              ><input
+                class="input"
+                id="f-k2"
+                name="k2"
+                aria-describedby="m-k2"
+                type="number"
+                value="5000" /></div
+            ><span class="msg" id="m-k2" data-hint=""></span
+          ></div>
+          <div class="f" data-f="k3"
+            ><label for="f-k3">Dropdown</label
+            ><select class="input" id="f-k3"
+              ><option>Gandhi Nagar</option
+              ><option>Anna Nagar</option
+              ><option>Market Street</option
+              ><option>Temple Street</option
+              ><option>Bus Stand Road</option
+              ><option>KK Nagar</option></select
+            ><span class="msg" id="m-k3" data-hint=""></span></div
+          ><div class="f" data-f="k4"
+            ><label for="f-k4">Date</label
+            ><input
+              class="input"
+              id="f-k4"
+              name="k4"
+              aria-describedby="m-k4"
+              type="date"
+              [value]="today" /><span class="msg" id="m-k4" data-hint=""></span
+          ></div>
+          <div class="f bad"
+            ><label for="f-k5">With error</label
+            ><input
+              class="input"
+              id="f-k5"
+              value="98765"
+              aria-invalid="true"
+              aria-describedby="m-k5"
+            /><span class="msg" id="m-k5">Enter a 10-digit phone number</span></div
+          ><div class="f" data-f="k6"
+            ><label for="f-k6">Disabled</label
+            ><input
+              class="input"
+              id="f-k6"
+              name="k6"
+              aria-describedby="m-k6"
+              disabled
+              value="L2001" /><span class="msg" id="m-k6" data-hint=""></span></div></div></div
+    ></section>
+    <section class="card"
+      ><header
+        ><div><h2>Choices</h2></div></header
+      ><div class="body"
+        ><div class="line spaced"
+          ><label class="tick"><input type="checkbox" checked />Checkbox</label
+          ><label class="tick"><input type="checkbox" />Unchecked</label></div
+        ><div class="line spaced"
+          ><label class="tick"><input type="radio" name="rr" checked />Cash</label
+          ><label class="tick"><input type="radio" name="rr" />UPI</label></div
+        ><div class="line spaced"
+          ><label class="tick"><input class="sw" type="checkbox" checked />Switch on</label
+          ><label class="tick"><input class="sw" type="checkbox" />Switch off</label></div
+        ></div
+      ></section
+    >
+    <section class="card"
+      ><header
+        ><div><h2>Status</h2></div></header
+      ><div class="body"
+        ><div class="line"
+          ><span class="badge ok">Active</span><span class="badge ok">Paid</span
+          ><span class="badge wait">Pending</span><span class="badge wait">Part paid</span
+          ><span class="badge bad">Overdue</span><span class="badge">Closed</span></div
+        ><div class="line"><span class="tag">Loan</span><span class="tag chit">Chit</span></div
+        ><div class="bar" style="--v: 72%"><i></i></div
+        ><div class="bar navy" style="--v: 48%"><i></i></div
+        ><div class="bar red" style="--v: 30%"><i></i></div></div
+    ></section>
+    <section class="card"
+      ><header
+        ><div><h2>Messages</h2></div></header
+      ><div class="body"
+        ><div class="alert"
+          ><svg class="ic" aria-hidden="true"><use href="#i-circle-check" /></svg
+          ><span><b>Saved.</b> The customer details are updated.</span></div
+        ><div class="alert info"
+          ><svg class="ic" aria-hidden="true"><use href="#i-info" /></svg
+          ><span><b>Auction in 3 days.</b> Pongal 1 Lakh, month 8.</span></div
+        ><div class="alert bad"
+          ><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert" /></svg
+          ><span><b>Payment not saved.</b> Check the amount and try again.</span></div
+        ></div
+      ></section
+    >
+    <section class="card"
+      ><header
+        ><div><h2>Popups</h2></div></header
+      ><div class="body"
+        ><div class="line"
+          ><button class="btn line" data-act="demo-modal">Confirm popup</button
+          ><button class="btn line" data-act="demo-del">Warning popup</button
+          ><button class="btn line" data-act="cust" data-id="C101">Open side panel</button
+          ><button class="btn line" data-act="demo-toast">Show message</button></div
+        ></div
+      ></section
+    >
+    <section class="card"
+      ><header
+        ><div><h2>Loading and empty</h2></div></header
+      ><div class="body"
+        ><div style="display: grid; gap: 0.6rem"
+          ><div class="skel" style="width: 55%"></div><div class="skel"></div
+          ><div class="skel" style="width: 80%"></div></div
+        ><div class="empty"
+          ><svg class="ic" aria-hidden="true"><use href="#i-inbox" /></svg><b>No loans yet</b
+          ><span>Create the first loan for this customer.</span></div
+        ></div
+      ></section
+    >
+  </div>
+  <section class="card"
+    ><header
+      ><div><h2>Colours</h2><p>Taken from the login screen</p></div></header
+    ><div class="body"
+      ><div class="sw-row"
+        ><div><i style="background: #001f3e"></i>Navy<br /><span class="muted">#001f3e</span></div
+        ><div><i style="background: #012a54"></i>Navy 2<br /><span class="muted">#012a54</span></div
+        ><div><i style="background: #24508f"></i>Chit blue<br /><span class="muted">#24508f</span></div
+        ><div><i style="background: #0a9bb3"></i>Teal<br /><span class="muted">#0a9bb3</span></div
+        ><div><i style="background: #09b3b0"></i>Teal 2<br /><span class="muted">#09b3b0</span></div
+        ><div><i style="background: #2fdfe8"></i>Cyan<br /><span class="muted">#2fdfe8</span></div
+        ><div><i style="background: #e4f5f7"></i>Teal tint<br /><span class="muted">#e4f5f7</span></div
+        ><div><i style="background: #17204d"></i>Text<br /><span class="muted">#17204d</span></div
+        ><div><i style="background: #c62f3f"></i>Red<br /><span class="muted">#c62f3f</span></div
+        ><div><i style="background: #f3f7fb"></i>Page<br /><span class="muted">#f3f7fb</span></div></div
+      ></div
+    ></section
+  ></main
+>

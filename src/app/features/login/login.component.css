@@ -1,0 +1,938 @@
+/* 1. TOKENS  – colours are sampled from the reference screen */
+#login {
+  --navy: #001f3e;
+  --navy-2: #012a54;
+  --blue: #0b628f;
+  --cyan: #2fdfe8;
+  --cyan-2: #7ff0f4;
+  --btn-1: #0a9bb3;
+  --btn-2: #09b3b0;
+  --ink: #17204d;
+  --ink-2: #46557a;
+  --field: #5a6a8c;
+  --line: #dde4ee;
+  --link: #0b7c93;
+  --danger: #c62f3f;
+
+  /* SIZE UNITS – the design is drawn on a 1440 x 810 board.
+     --u = one board pixel for the scene (plant, chart, headline)
+     --c = one board pixel for the card. It never drops below .78px,
+           so the form stays readable at every zoom level.            */
+  --stage-h: max(100vh, 552px);
+  --u: min(100vw / 1440, max(100vh, 552px) / 750);
+  --c: max(var(--u), 0.78px);
+  --t: max(var(--u), 0.5px);
+}
+
+#login * {
+  box-sizing: border-box;
+  margin: 0;
+}
+#login {
+  -webkit-text-size-adjust: 100%;
+  background: var(--navy);
+}
+#login {
+  font-family: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+#login button,
+#login input {
+  font: inherit;
+  color: inherit;
+}
+#login svg {
+  display: block;
+}
+#login .l-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 2. ASSEMBLY  – where each separate piece sits on the 1440 x 810 board */
+#login .l-page {
+  position: relative;
+  min-height: var(--stage-h);
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* stage is as wide as the screen: left pieces hold the left edge, the card holds
+   the right edge, the chart stays between them. No empty side margins.      */
+#login .l-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: calc(810 * var(--u));
+  margin-top: calc(-405 * var(--u));
+}
+#login .l-brand {
+  position: absolute;
+  left: calc(92 * var(--u));
+  top: calc(94 * var(--u));
+  z-index: 3;
+}
+#login .l-plant {
+  position: absolute;
+  left: calc(41 * var(--u));
+  top: calc(484 * var(--u));
+  width: calc(240 * var(--u));
+  z-index: 2;
+  overflow: visible;
+}
+#login .l-chart {
+  position: absolute;
+  left: calc(50% - 372 * var(--u));
+  top: calc(339 * var(--u));
+  width: calc(500 * var(--u));
+  z-index: 2;
+  overflow: visible;
+}
+#login .l-card {
+  position: relative;
+  z-index: 4;
+  margin: 12px max(20px, calc(33 * var(--u))) 12px 0;
+}
+
+/* 3. BACKGROUND  – room, light and glossy table */
+#login .l-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      82% 96% at 102% -5%,
+      #98f3fd 0%,
+      #5fdde9 14%,
+      #31b6c6 28%,
+      #1a8faa 41%,
+      rgba(15, 117, 149, 0.92) 52%,
+      rgba(10, 92, 130, 0.68) 67%,
+      rgba(6, 70, 110, 0.3) 84%,
+      rgba(3, 54, 96, 0) 100%
+    ),
+    linear-gradient(
+      90deg,
+      #001f3e 0%,
+      #01213f 26%,
+      #012a54 46%,
+      #03406d 62%,
+      #024f7c 72%,
+      #013560 86%,
+      #02345f 100%
+    );
+}
+#login .l-blur {
+  position: absolute;
+  border-radius: calc(4 * var(--u));
+  filter: blur(calc(9 * var(--u)));
+}
+#login .l-b1 {
+  left: calc(238 * var(--u));
+  top: calc(520 * var(--u));
+  width: calc(86 * var(--u));
+  height: calc(104 * var(--u));
+  background: #2c3f69;
+  opacity: 0.75;
+}
+#login .l-b2 {
+  left: calc(285 * var(--u));
+  top: calc(655 * var(--u));
+  width: calc(88 * var(--u));
+  height: calc(48 * var(--u));
+  background: #3b4d74;
+  opacity: 0.7;
+}
+#login .l-b3 {
+  left: calc(-300 * var(--u));
+  top: calc(650 * var(--u));
+  width: calc(720 * var(--u));
+  height: calc(18 * var(--u));
+  background: #12315a;
+  opacity: 0.7;
+}
+#login .l-b4 {
+  left: calc(380 * var(--u));
+  top: calc(250 * var(--u));
+  width: calc(120 * var(--u));
+  height: calc(420 * var(--u));
+  background: #0a3b69;
+  opacity: 0.38;
+  filter: blur(calc(22 * var(--u)));
+}
+#login .l-b5 {
+  left: calc(690 * var(--u));
+  top: calc(180 * var(--u));
+  width: calc(70 * var(--u));
+  height: calc(500 * var(--u));
+  background: #0d6b97;
+  opacity: 0.3;
+  filter: blur(calc(24 * var(--u)));
+}
+#login .l-b6 {
+  left: calc(16 * var(--u));
+  top: calc(330 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(320 * var(--u));
+  background: #14365f;
+  opacity: 0.55;
+  filter: blur(calc(12 * var(--u)));
+}
+
+#login .l-beam {
+  position: absolute;
+  right: -12vw;
+  top: -30vh;
+  width: 62vw;
+  height: 120vh;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(143, 240, 251, 0) 30%,
+    rgba(143, 240, 251, 0.2) 48%,
+    rgba(143, 240, 251, 0) 66%
+  );
+  animation: l-beam 11s ease-in-out infinite alternate;
+}
+
+#login .l-table {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(50% + 306 * var(--u));
+  background:
+    radial-gradient(
+      calc(560 * var(--u)) calc(150 * var(--u)) at calc(50% - 90 * var(--u)) calc(96 * var(--u)),
+      rgba(70, 155, 208, 0.92),
+      rgba(56, 135, 184, 0.55) 48%,
+      rgba(40, 110, 160, 0) 100%
+    ),
+    linear-gradient(90deg, #0b2b50 0%, #1c4672 22%, #2a6c9c 46%, #1f6f9f 64%, #0b628f 100%);
+}
+#login .l-table::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(19 * var(--u));
+  background: linear-gradient(
+    180deg,
+    rgba(2, 30, 62, 0),
+    rgba(3, 38, 74, 0.86) 78%,
+    rgba(1, 22, 48, 0.95)
+  );
+}
+#login .l-table::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-14 * var(--u));
+  height: calc(16 * var(--u));
+  background: linear-gradient(180deg, rgba(28, 66, 110, 0), rgba(40, 88, 136, 0.55));
+  filter: blur(calc(2 * var(--u)));
+}
+
+#login .l-dust i {
+  position: absolute;
+  width: calc(var(--s) * var(--u));
+  height: calc(var(--s) * var(--u));
+  border-radius: 50%;
+  background: #a9f6fb;
+  opacity: 0;
+  animation: l-dust var(--d) linear var(--w) infinite;
+}
+
+/* 4. BRAND BLOCK */
+#login .l-logo {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--z));
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-size: calc(55 * var(--z));
+}
+#login .l-logo svg {
+  width: calc(74 * var(--z));
+  height: calc(74 * var(--z));
+  flex: none;
+  overflow: visible;
+}
+#login .l-brand .l-logo {
+  --z: var(--t);
+  color: #fff;
+}
+#login .l-brand .l-logo b {
+  font-weight: inherit;
+  color: #43d3e2;
+}
+#login .l-brand h1 {
+  margin-top: calc(33 * var(--t));
+  font-size: calc(66 * var(--t));
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -0.008em;
+  color: #fff;
+  white-space: nowrap;
+}
+#login .l-brand h1 em {
+  font-style: normal;
+  display: block;
+  background: linear-gradient(90deg, #27d9e2, #7beef3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+  font-size: 1.045em;
+  letter-spacing: 0.012em;
+  line-height: 1;
+}
+#login .l-brand p {
+  margin-top: calc(15 * var(--t));
+  font-size: max(13px, calc(30 * var(--t)));
+  line-height: 1.26;
+  font-weight: 450;
+  color: #eef4fc;
+}
+#login .l-brand hr {
+  border: 0;
+  margin-top: calc(27 * var(--t));
+  width: calc(76 * var(--t));
+  height: max(2px, calc(5 * var(--t)));
+  border-radius: 9px;
+  background: #22b4c6;
+  transform-origin: left;
+}
+
+/* 5. LOGIN CARD   489 x 675 on the board */
+#login .l-card {
+  width: calc(489 * var(--c));
+  min-height: calc(675 * var(--c));
+  padding: calc(45 * var(--c)) calc(43 * var(--c)) calc(24 * var(--c));
+  background: #fff;
+  border-radius: calc(28 * var(--c));
+  box-shadow:
+    0 calc(26 * var(--c)) calc(60 * var(--c)) rgba(0, 24, 54, 0.34),
+    0 calc(3 * var(--c)) calc(10 * var(--c)) rgba(0, 24, 54, 0.16);
+  display: flex;
+  flex-direction: column;
+}
+#login .l-card .l-logo {
+  --z: calc(var(--c) * 0.84);
+  justify-content: center;
+  gap: calc(17 * var(--c));
+  color: var(--ink);
+}
+#login .l-card .l-logo b {
+  font-weight: inherit;
+  color: #12aeb4;
+}
+#login .l-card h2 {
+  margin-top: calc(31 * var(--c));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(10 * var(--c));
+  font-size: calc(34 * var(--c));
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+#login .l-card h2 svg {
+  width: calc(34 * var(--c));
+  height: calc(34 * var(--c));
+  transform-origin: 70% 85%;
+  animation: l-wave 3.6s ease-in-out 1.6s infinite;
+}
+#login .l-sub {
+  margin-top: calc(8 * var(--c));
+  text-align: center;
+  font-size: calc(20 * var(--c));
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+#login form {
+  margin-top: calc(25 * var(--c));
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#login .l-field {
+  position: relative;
+  height: calc(60 * var(--c));
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: calc(12 * var(--c));
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+#login .l-field + .l-err + .l-field {
+  margin-top: calc(14 * var(--c));
+}
+#login .l-field > svg {
+  position: absolute;
+  left: calc(13 * var(--c));
+  width: calc(29 * var(--c));
+  height: calc(29 * var(--c));
+  color: #2b3560;
+  transition: color 0.2s;
+  pointer-events: none;
+}
+#login .l-field input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  border-radius: inherit;
+  padding: 0 calc(16 * var(--c)) 0 calc(67 * var(--c));
+  font-size: max(16px, calc(20.5 * var(--c)));
+  font-weight: 450;
+}
+#login .l-field input::placeholder {
+  color: var(--field);
+  opacity: 1;
+}
+#login .l-field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 99px #fff inset;
+}
+#login .l-field #password {
+  padding-right: calc(62 * var(--c));
+}
+#login .l-field:hover {
+  border-color: #b9c7da;
+}
+#login .l-field:focus-within {
+  border-color: var(--btn-1);
+  box-shadow: 0 0 0 calc(4 * var(--c)) rgba(10, 155, 179, 0.16);
+}
+#login .l-field:focus-within > svg {
+  color: var(--btn-1);
+}
+#login .l-field.l-bad {
+  border-color: var(--danger);
+}
+#login .l-eye {
+  position: absolute;
+  right: calc(5 * var(--c));
+  width: calc(48 * var(--c));
+  height: calc(48 * var(--c));
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  border-radius: calc(10 * var(--c));
+  color: #51628a;
+  cursor: pointer;
+}
+#login .l-eye:hover {
+  color: var(--btn-1);
+}
+#login .l-eye svg {
+  width: calc(29 * var(--c));
+  height: calc(29 * var(--c));
+}
+#login .l-eye .l-slash {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.25s;
+}
+#login .l-eye[aria-pressed='true'] .l-slash {
+  stroke-dashoffset: 26;
+}
+#login .l-err {
+  font-size: max(12px, calc(15.5 * var(--c)));
+  line-height: 1.3;
+  color: var(--danger);
+  font-weight: 500;
+}
+#login .l-err:not(:empty) {
+  padding: calc(5 * var(--c)) 2px 0;
+}
+
+#login .l-row {
+  margin-top: calc(16 * var(--c));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: max(13px, calc(18 * var(--c)));
+  line-height: 1.35;
+}
+#login .l-check {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--c));
+  cursor: pointer;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+#login .l-check input {
+  appearance: none;
+  width: calc(22 * var(--c));
+  height: calc(22 * var(--c));
+  margin: 0;
+  border: 1.5px solid #aab7cb;
+  border-radius: calc(5 * var(--c));
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+#login .l-check input::after {
+  content: '';
+  width: 55%;
+  height: 28%;
+  margin-top: -18%;
+  border: solid #fff;
+  border-width: 0 0 2px 2px;
+  rotate: -45deg;
+  scale: 0;
+  transition: scale 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#login .l-check input:checked {
+  background: var(--btn-1);
+  border-color: var(--btn-1);
+}
+#login .l-check input:checked::after {
+  scale: 1;
+}
+#login .l-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#login .l-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#login .l-btn {
+  width: 100%;
+  border-radius: calc(13 * var(--c));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(16 * var(--c));
+  line-height: 1;
+}
+#login .l-login {
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(26 * var(--c));
+  height: calc(56 * var(--c));
+  flex: none;
+  border: 0;
+  color: #fff;
+  font-weight: 650;
+  font-size: calc(23 * var(--c));
+  background: linear-gradient(90deg, var(--btn-1), var(--btn-2));
+  box-shadow: 0 calc(6 * var(--c)) calc(16 * var(--c)) rgba(9, 155, 175, 0.26);
+  transition:
+    box-shadow 0.2s,
+    filter 0.2s;
+}
+#login .l-login::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.34) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: l-sheen 5.5s ease-in-out 2.4s infinite;
+}
+#login .l-login:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 calc(9 * var(--c)) calc(22 * var(--c)) rgba(9, 155, 175, 0.4);
+}
+#login .l-login:active {
+  translate: 0 1px;
+}
+#login .l-login .l-spin {
+  display: none;
+  width: 1em;
+  height: 1em;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: l-spin 0.7s linear infinite;
+}
+#login .l-login[aria-busy='true'] {
+  pointer-events: none;
+}
+#login .l-login[aria-busy='true'] .l-spin {
+  display: block;
+}
+#login .l-note {
+  font-size: max(12px, calc(16 * var(--c)));
+  line-height: 1.35;
+  text-align: center;
+  color: var(--link);
+  font-weight: 500;
+}
+#login .l-note:not(:empty) {
+  padding-top: calc(9 * var(--c));
+}
+#login .l-note.l-bad {
+  color: var(--danger);
+}
+#login :is(.l-btn, .l-eye, .l-link, .l-check input):focus-visible {
+  outline: 2.5px solid #0b7c93;
+  outline-offset: 2px;
+}
+
+/* 6. ANIMATION
+   Text ends with no transform left on it, so it stays sharp. */
+@keyframes l-up {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes l-cardIn {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+}
+@keyframes l-line {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes l-beam {
+  from {
+    translate: -7% 0;
+    opacity: 0.55;
+  }
+  to {
+    translate: 7% 0;
+    opacity: 1;
+  }
+}
+@keyframes l-dust {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    translate: 14px -170px;
+  }
+}
+@keyframes l-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes l-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes l-head {
+  from {
+    opacity: 0;
+    transform: translate(-26px, 22px) scale(0.3);
+  }
+}
+@keyframes l-glow {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes l-run {
+  0% {
+    stroke-dashoffset: 1.12;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    stroke-dashoffset: 0.02;
+    opacity: 0;
+  }
+}
+@keyframes l-sweep {
+  0%,
+  62% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  66% {
+    opacity: 0.75;
+  }
+  92% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-340px);
+    opacity: 0;
+  }
+}
+@keyframes l-sprout {
+  from {
+    transform: scale(0) rotate(var(--r0, 0deg));
+  }
+}
+@keyframes l-sway {
+  from {
+    transform: rotate(calc(var(--a) * -1));
+  }
+  to {
+    transform: rotate(var(--a));
+  }
+}
+@keyframes l-wave {
+  0%,
+  34%,
+  100% {
+    rotate: 0deg;
+  }
+  5%,
+  17%,
+  29% {
+    rotate: 16deg;
+  }
+  11%,
+  23% {
+    rotate: -10deg;
+  }
+}
+@keyframes l-sheen {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+  85%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes l-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+#login .l-brand > * {
+  animation: l-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+#login .l-brand > :nth-child(1) {
+  animation-delay: 0.05s;
+}
+#login .l-brand > :nth-child(2) {
+  animation-delay: 0.16s;
+}
+#login .l-brand > :nth-child(3) {
+  animation-delay: 0.28s;
+}
+#login .l-brand > hr {
+  animation: l-line 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s backwards;
+}
+#login .l-card {
+  animation: l-cardIn 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) 0.15s backwards;
+}
+
+/* chart */
+#login .l-chart .l-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: l-grow 0.85s cubic-bezier(0.2, 0.9, 0.25, 1.08) calc(0.35s + var(--i) * 0.1s) backwards;
+}
+#login .l-chart .l-mirror .l-bar {
+  transform-origin: 50% 0;
+}
+#login .l-chart .l-reveal {
+  stroke-dasharray: 1;
+  animation: l-draw 1.15s cubic-bezier(0.5, 0.05, 0.3, 1) 1.05s backwards;
+}
+#login .l-chart .l-head {
+  transform-box: fill-box;
+  transform-origin: 20% 80%;
+  animation: l-head 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 1.95s backwards;
+}
+#login .l-chart .l-halo {
+  animation: l-glow 3.4s ease-in-out 2.6s infinite;
+}
+#login .l-chart .l-spark {
+  stroke-dasharray: 0.1 2;
+  animation: l-run 4.4s ease-in-out 3s infinite backwards;
+}
+#login .l-chart .l-sheet {
+  animation: l-sweep 5.6s ease-in-out calc(2.4s + var(--i) * 0.13s) infinite backwards;
+}
+
+/* plant – every leaf has its own pivot (--x --y) */
+#login .l-leaf {
+  transform-origin: var(--x) var(--y);
+  animation: l-sprout 1.05s cubic-bezier(0.25, 1.25, 0.4, 1) var(--w) backwards;
+}
+#login .l-leaf > g {
+  transform-origin: var(--x) var(--y);
+  animation: l-sway var(--d) ease-in-out infinite alternate;
+}
+
+/* 7. SCREEN SIZES AND ZOOM */
+/* zoomed-in laptop or small window: card keeps its size, scene shrinks beside it */
+@media (min-width: 760px) and (max-width: 1010px) and (orientation: landscape) {
+  #login {
+    --u: min((100vw - 450px) / 850, 0.7px);
+  }
+  #login .l-brand {
+    left: calc(60 * var(--u) + 8px);
+    top: calc(50% - 225px);
+  }
+  #login .l-stage {
+    height: 552px;
+    margin-top: -276px;
+  }
+  #login .l-plant,
+  #login .l-chart {
+    top: auto;
+  }
+  #login .l-plant {
+    top: calc(276px + 79 * var(--u) + 60px);
+  }
+  #login .l-chart {
+    left: calc(348 * var(--u));
+    top: calc(276px - 66 * var(--u) + 60px);
+  }
+  #login .l-table {
+    top: calc(50% + 306 * var(--u) + 60px);
+  }
+  #login .l-card {
+    margin-right: 20px;
+  }
+  #login .l-bg .l-blur {
+    display: none;
+  }
+}
+/* phone, tablet portrait: scene on top, card below */
+@media (max-width: 759px), (orientation: portrait) {
+  #login {
+    --u: min(100vw / 860, 1.2px);
+    --c: clamp(0.7px, (100vw - 28px) / 489, 1.12px);
+    --t: var(--u);
+  }
+  #login .l-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 28px;
+  }
+  #login .l-stage {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    margin: 0;
+    width: calc(860 * var(--u));
+    height: calc(716 * var(--u));
+    flex: none;
+  }
+  #login .l-brand {
+    left: calc(55 * var(--u));
+    top: calc(46 * var(--u));
+  }
+  #login .l-plant {
+    top: calc(424 * var(--u));
+  }
+  #login .l-chart {
+    left: calc(348 * var(--u));
+    top: calc(279 * var(--u));
+  }
+  #login .l-card {
+    margin: 0;
+    width: min(100vw - max(24px, 8vw), 860px);
+    padding-inline: max(calc(34 * var(--c)), 5vw);
+    flex: none;
+  }
+  #login .l-field {
+    height: max(48px, calc(60 * var(--c)));
+  }
+  #login .l-login,
+  #login .l-google {
+    height: max(46px, calc(56 * var(--c)));
+  }
+  #login .l-dust {
+    display: none;
+  }
+  #login .l-bg .l-blur {
+    margin-top: calc(-60 * var(--u));
+  }
+  #login .l-table {
+    top: calc(651 * var(--u));
+  }
+  #login .l-field input {
+    font-size: max(16px, calc(20 * var(--c)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #login *,
+  #login *::before,
+  #login *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  #login .l-chart .l-spark,
+  #login .l-chart .l-sheet,
+  #login .l-login::after {
+    display: none;
+  }
+}
+
+#login .l-recovery label {
+  display: block;
+  margin: 0 0 calc(6 * var(--c));
+  color: var(--ink-2);
+  font-size: max(13px, calc(17 * var(--c)));
+}
+#login .l-recovery .l-field + label {
+  margin-top: calc(14 * var(--c));
+}
+#login .l-recovery input {
+  padding-left: calc(16 * var(--c));
+}
+#login .l-back {
+  display: block;
+  margin: calc(18 * var(--c)) auto 0;
+}

@@ -1,0 +1,471 @@
+<main class="view" id="view">
+  <section class="hero" aria-label="Today's collection">
+    <div class="txt">
+      <span class="chip"
+        ><svg class="ic" aria-hidden="true"><use href="#i-calendar" /></svg>{{ todayLabel }}</span
+      >
+      <p>Today's collection</p>
+      <div class="big num" [attr.data-count]="totals.g">{{ money(totals.g) }}</div>
+      <p>of {{ money(totals.t) }} due, {{ pendingLabel }}</p>
+      <div class="bar" [style.--v]="totals.p + '%'"><i></i></div>
+      <div class="actions"
+        ><a class="btn pri" href="#collection"
+          ><svg class="ic" aria-hidden="true"><use href="#i-wallet" /></svg>Collect dues</a
+        ><a class="btn glass" href="#new-loan"
+          ><svg class="ic" aria-hidden="true"><use href="#i-plus" /></svg>New loan</a
+        ></div
+      >
+    </div>
+    <div class="days" role="img" [attr.aria-label]="daysLabel">
+      @for (d of days; track d.date; let i = $index) {
+        <div [attr.data-tip]="d.tip" [style.--i]="i"
+          ><span class="num">{{ shortMoney(d.amount) }}</span
+          ><i [style.--h]="d.height"></i><span>{{ d.label }}</span></div
+        >
+      }
+    </div>
+    <svg class="plant" viewBox="100 90 590 616" aria-hidden="true">
+      <defs>
+        <linearGradient id="pot" x1="0" x2="1">
+          <stop stop-color="#c9d5ee" />
+          <stop offset=".07" stop-color="#a9b9dd" />
+          <stop offset=".3" stop-color="#8ea2cd" />
+          <stop offset=".52" stop-color="#a5b7de" />
+          <stop offset=".78" stop-color="#cbd8f1" />
+          <stop offset=".95" stop-color="#e6eefb" />
+          <stop offset="1" stop-color="#c3d1ec" />
+        </linearGradient>
+        <linearGradient id="potShade" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#fff" stop-opacity=".22" />
+          <stop offset=".12" stop-color="#fff" stop-opacity="0" />
+          <stop offset=".7" stop-color="#3a5288" stop-opacity="0" />
+          <stop offset="1" stop-color="#2b4479" stop-opacity=".34" />
+        </linearGradient>
+        <linearGradient id="lA" x1="0" y1="1" x2="1" y2="0">
+          <stop stop-color="#2f7a35" />
+          <stop offset=".5" stop-color="#4fa450" />
+          <stop offset="1" stop-color="#86cf86" />
+        </linearGradient>
+        <linearGradient id="lA2" x1="0" y1="1" x2="1" y2="0">
+          <stop stop-color="#276a30" />
+          <stop offset=".6" stop-color="#3f9245" />
+          <stop offset="1" stop-color="#6dbb70" />
+        </linearGradient>
+        <linearGradient id="lB" x1="1" y1="1" x2="0" y2="0">
+          <stop stop-color="#2f7d37" />
+          <stop offset=".5" stop-color="#58ab59" />
+          <stop offset="1" stop-color="#a4dcae" />
+        </linearGradient>
+        <linearGradient id="lB2" x1="1" y1="1" x2="0" y2="0">
+          <stop stop-color="#246530" />
+          <stop offset=".6" stop-color="#3c8c45" />
+          <stop offset="1" stop-color="#74bd80" />
+        </linearGradient>
+        <linearGradient id="lC" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#4f9f52" />
+          <stop offset=".5" stop-color="#8fd09a" />
+          <stop offset="1" stop-color="#d5f3dc" />
+        </linearGradient>
+        <linearGradient id="lC2" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#357f3c" />
+          <stop offset=".6" stop-color="#63b26e" />
+          <stop offset="1" stop-color="#a8dfb4" />
+        </linearGradient>
+        <linearGradient id="lD" x1="1" y1="0" x2="0" y2=".4">
+          <stop stop-color="#2f7a38" />
+          <stop offset=".5" stop-color="#5aa866" />
+          <stop offset="1" stop-color="#9ad6ac" />
+        </linearGradient>
+        <linearGradient id="lE" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#68b765" />
+          <stop offset="1" stop-color="#2c7434" />
+        </linearGradient>
+        <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#6fbd62" />
+          <stop offset="1" stop-color="#2c6b32" />
+        </linearGradient>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#fff" stop-opacity=".62" />
+          <stop offset="1" stop-color="#fff" stop-opacity=".12" />
+        </linearGradient>
+        <mask id="potFade" maskUnits="userSpaceOnUse" x="180" y="700" width="420" height="200">
+          <rect x="180" y="706" width="420" height="190" fill="url(#fade)" />
+        </mask>
+        <filter id="soft3" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+        <path id="potShape" d="M247 443H529q14 0 14 14V655q0 50-50 50H283q-50 0-50-50V457q0-14 14-14Z" />
+      </defs>
+      <ellipse cx="429" cy="710" rx="208" ry="21" fill="#03192e" opacity=".48" filter="url(#soft3)" />
+      <ellipse cx="388" cy="705" rx="156" ry="9" fill="#021326" opacity=".78" filter="url(#soft3)" />
+      <g class="leaf" style="--x: 430px; --y: 445px; --w: 0.75s; --d: 3.9s; --a: 1.6deg">
+        <g>
+          <path d="M414 450C424 410 446 372 490 358C482 392 456 420 436 450Z" fill="url(#lA2)" />
+        </g>
+      </g>
+      <g class="leaf" style="--x: 352px; --y: 445px; --w: 0.7s; --d: 4.3s; --a: 1.4deg">
+        <g>
+          <path d="M344 450C340 412 326 384 306 356C338 372 358 408 366 450Z" fill="url(#lB2)" />
+        </g>
+      </g>
+      <g class="leaf" style="--x: 368px; --y: 445px; --w: 0.6s; --d: 4.8s; --a: 1.7deg; --r0: 20deg">
+        <g>
+          <path
+            d="M362 448C360 396 346 352 318 322"
+            fill="none"
+            stroke="url(#stem)"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+          <path
+            d="M134 346C168 306 212 290 256 292C294 294 324 308 344 338C300 340 262 338 222 341C188 343 158 346 134 346Z"
+            fill="url(#lD)"
+          />
+          <path
+            d="M134 346C190 326 268 314 344 338C300 340 262 338 222 341C188 343 158 346 134 346Z"
+            fill="#23622e"
+            opacity=".42"
+          />
+          <path
+            d="M140 344C198 322 270 312 338 334"
+            fill="none"
+            stroke="#c4ecca"
+            stroke-width="2"
+            opacity=".7"
+          />
+        </g>
+      </g>
+      <g class="leaf" style="--x: 414px; --y: 445px; --w: 0.66s; --d: 4.5s; --a: 1.9deg; --r0: -20deg">
+        <g>
+          <path
+            d="M412 448C414 398 426 350 470 308"
+            fill="none"
+            stroke="url(#stem)"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+          <path d="M426 352C430 312 456 284 512 282C496 306 466 334 426 352Z" fill="url(#lE)" />
+          <path
+            d="M480 287C520 268 566 270 596 296C624 320 636 350 641 380C606 372 566 356 534 334C510 318 492 302 480 287Z"
+            fill="url(#lC)"
+          />
+          <path
+            d="M480 287C536 296 600 324 641 380C606 372 566 356 534 334C510 318 492 302 480 287Z"
+            fill="url(#lC2)"
+            opacity=".75"
+          />
+          <path
+            d="M484 288C542 298 600 328 638 377"
+            fill="none"
+            stroke="#f0fff2"
+            stroke-width="2.200"
+            opacity=".8"
+          />
+          <path
+            d="M530 298C548 290 566 288 580 294M558 312C578 304 594 306 608 314M548 306C552 318 562 330 576 338M582 324C586 338 598 350 612 358"
+            fill="none"
+            stroke="#fff"
+            stroke-width="1.200"
+            opacity=".28"
+          />
+        </g>
+      </g>
+      <g class="leaf" style="--x: 398px; --y: 445px; --w: 0.45s; --d: 5.2s; --a: 1.5deg; --r0: -14deg">
+        <g>
+          <path
+            d="M396 448C396 380 402 310 424 238"
+            fill="none"
+            stroke="url(#stem)"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <path
+            d="M404 260C384 206 412 156 462 134C496 119 532 122 562 118C552 158 536 204 502 232C474 254 436 260 404 260Z"
+            fill="url(#lA)"
+          />
+          <path
+            d="M404 260C440 206 500 156 562 118C552 158 536 204 502 232C474 254 436 260 404 260Z"
+            fill="url(#lA2)"
+            opacity=".85"
+          />
+          <path
+            d="M406 258C444 204 502 156 558 121"
+            fill="none"
+            stroke="#c9f2c4"
+            stroke-width="2.400"
+            opacity=".85"
+          />
+          <path
+            d="M430 226C424 198 430 176 444 158M462 192C458 172 466 154 480 140M496 162C496 150 504 138 516 130M436 220C462 226 488 222 510 212M468 186C492 192 514 186 530 176M500 158C516 162 532 158 544 150"
+            fill="none"
+            stroke="#d9f8d2"
+            stroke-width="1.300"
+            opacity=".3"
+          />
+        </g>
+      </g>
+      <g class="leaf" style="--x: 384px; --y: 445px; --w: 0.52s; --d: 4.6s; --a: 1.7deg; --r0: 14deg">
+        <g>
+          <path
+            d="M386 448C388 380 382 310 366 250"
+            fill="none"
+            stroke="url(#stem)"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+          <path
+            d="M188 164C232 150 282 158 322 180C358 200 374 226 382 256C344 252 304 238 272 216C240 194 218 170 188 164Z"
+            fill="url(#lB)"
+          />
+          <path
+            d="M188 164C262 176 334 208 382 256C344 252 304 238 272 216C240 194 218 170 188 164Z"
+            fill="url(#lB2)"
+            opacity=".8"
+          />
+          <path
+            d="M194 165C264 178 332 208 378 252"
+            fill="none"
+            stroke="#dcf7d9"
+            stroke-width="2.200"
+            opacity=".8"
+          />
+          <path
+            d="M244 178C254 168 268 166 282 168M284 194C296 184 312 184 326 188M322 214C334 206 346 208 356 216M250 180C256 194 268 206 282 212M292 198C298 214 312 226 328 232"
+            fill="none"
+            stroke="#e4fadf"
+            stroke-width="1.200"
+            opacity=".3"
+          />
+        </g>
+      </g>
+      <g class="leaf" style="--x: 376px; --y: 445px; --w: 0.85s; --d: 4.1s; --a: 1.3deg">
+        <g>
+          <path
+            d="M376 448C380 400 378 350 372 296"
+            fill="none"
+            stroke="url(#stem)"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path
+            d="M311 244C338 262 384 262 424 254C416 284 394 306 366 306C334 304 310 280 311 244Z"
+            fill="url(#lE)"
+          />
+          <path
+            d="M311 244C334 276 384 276 424 254C400 262 342 264 311 244Z"
+            fill="#a9e39c"
+            opacity=".75"
+          />
+        </g>
+      </g>
+      <use href="#potShape" fill="url(#pot)" />
+      <use href="#potShape" fill="url(#potShade)" />
+      <path
+        d="M249 446.500H527"
+        stroke="#f3f7ff"
+        stroke-width="4"
+        stroke-linecap="round"
+        opacity=".85"
+      />
+      <path d="M534 466V650" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5" />
+    </svg>
+  </section>
+  <div class="kpis">
+    @for (k of kpis; track k.name) {
+      <dl class="kpi {{ k.tone }}"
+        ><span class="t"
+          ><svg class="ic" aria-hidden="true"><use [attr.href]="'#i-' + k.icon" /></svg></span
+        ><dt>{{ k.name }}</dt
+        ><dd
+          class="num"
+          [attr.data-count]="k.value"
+          [attr.data-plain]="k.icon === 'users' ? '' : null"
+          >{{ k.icon === 'users' ? k.value : money(k.value) }}</dd
+        ><p>{{ k.hint }}</p></dl
+      >
+    }
+  </div>
+  <div class="cols">
+    <section class="card"
+      ><header
+        ><div><h2>Collections</h2><p>Loan dues and chit instalments</p></div>
+        <div class="pills" role="tablist" aria-label="Period"
+          ><button role="tab" data-act="chart" data-m="Weekly" [attr.aria-selected]="period === 'Weekly'"
+            >Weekly</button
+          ><button
+            role="tab"
+            data-act="chart"
+            data-m="Monthly"
+            [attr.aria-selected]="period === 'Monthly'"
+            >Monthly</button
+          ></div
+        >
+        <button class="btn ghost sm" data-act="chart-table" [attr.aria-pressed]="showTable">{{
+          showTable ? 'Show chart' : 'Show table'
+        }}</button></header
+      >
+      <div class="body">
+        @if (chart; as graph) {
+          @if (showTable) {
+            <div class="scroll"
+              ><table
+                ><thead
+                  ><tr
+                    ><th>Period</th><th class="r">Loan</th><th class="r">Chit</th
+                    ><th class="r">Total</th></tr
+                  ></thead
+                ><tbody>
+                  @for (r of graph.rows; track r.full) {
+                    <tr
+                      ><td>{{ r.full }}</td
+                      ><td class="r num">{{ money(r.a) }}</td
+                      ><td class="r num">{{ money(r.b) }}</td
+                      ><td class="r num">{{ money(r.a + r.b) }}</td></tr
+                    >
+                  }
+                </tbody></table
+              ></div
+            >
+          } @else {
+            <div class="legend"><span class="tag">Loan</span><span class="tag chit">Chit</span></div
+            ><div class="plot">
+              @for (line of graph.lines; track line.value) {
+                <div class="gl" [style.--b]="line.height"
+                  ><span class="num">{{ line.value ? shortMoney(line.value) : '₹0' }}</span></div
+                >
+              }
+              <div class="cs" [class.many]="graph.rows.length > 8">
+                @for (r of graph.rows; track r.full; let i = $index) {
+                  <div
+                    tabindex="0"
+                    role="img"
+                    attr.aria-label="{{ r.full }}: loan {{ money(r.a) }}, chit {{ money(r.b) }}"
+                    [attr.data-tip]="r.full + '\nLoan  ' + money(r.a) + '\nChit  ' + money(r.b)"
+                    [style.--i]="i"
+                    ><i [style.--h]="(r.a / graph.top) * 100 + '%'"></i
+                    ><i [style.--h]="(r.b / graph.top) * 100 + '%'"></i><span>{{ r.n }}</span></div
+                  >
+                }
+              </div></div
+            >
+          }
+        }
+      </div></section
+    >
+    <section class="card"
+      ><header><h2>Pending today</h2><a class="btn ghost sm" href="#collection">View all</a></header>
+      <div class="body"
+        ><ul class="list">
+          @for (d of pending; track d.key) {
+            <li
+              ><button class="who" data-act="cust" [attr.data-id]="d.cust"
+                ><span class="av" [class.b]="avatarAlt(d.cust)" aria-hidden="true">{{
+                  initials(d.cust)
+                }}</span
+                ><span
+                  ><b>{{ customer(d.cust).name }}</b
+                  ><small>{{ d.type }} {{ d.ref }}</small></span
+                ></button
+              ><div class="end num"
+                ><b>{{ money(d.due - d.got) }}</b></div
+              ><button
+                class="btn soft sm"
+                data-act="collect-ask"
+                [attr.data-id]="d.key"
+                attr.aria-label="Collect {{ money(d.due - d.got) }} from {{ customer(d.cust).name }}"
+                >Collect</button
+              ></li
+            >
+          } @empty {
+            <li class="muted">Everything due today is collected.</li>
+          }
+        </ul></div
+      ></section
+    >
+  </div>
+  <div class="cols">
+    <section class="card"
+      ><header><h2>Recent collections</h2></header
+      ><div id="t-recent"
+        ><finplus-data-table tableId="recent" [cell]="cell" /><ng-template
+          #cell
+          let-row
+          let-column="column"
+          let-text="text"
+        >
+          @switch (column) {
+            @case ('c') {
+              <button class="who" data-act="cust" [attr.data-id]="row.cust"
+                ><span class="av" [class.b]="isAlternate(row.cust)" aria-hidden="true">{{
+                  avatar(row.cust)
+                }}</span
+                ><span
+                  ><b>{{ person(row.cust).name }}</b
+                  ><small>{{ person(row.cust).area }}</small></span
+                ></button
+              >
+            }
+            @case ('t') {
+              <span class="tag" [class.chit]="row.type === 'Chit'">{{ row.type }}</span>
+            }
+            @case ('a') {
+              <b style="font-weight: 600">{{ money(row.amt) }}</b>
+            }
+            @default {
+              {{ text }}
+            }
+          }
+        </ng-template></div
+      ></section
+    >
+    <div class="stack"
+      ><section class="card"
+        ><header
+          ><h2>Upcoming chit auctions</h2><a class="btn ghost sm" href="#chits">Chit funds</a></header
+        >
+        <div class="body"
+          ><ul class="list">
+            @for (c of auctions; track c.id) {
+              <li
+                ><div
+                  ><b style="font-weight: 600">{{ c.name }}</b
+                  ><div class="small muted">Month {{ c.month }} of {{ c.size }}</div></div
+                ><div class="end"
+                  ><b>{{ date(c.auction) }}</b
+                  ><div class="small muted">in {{ until(c.auction) }}</div></div
+                ></li
+              >
+            }
+          </ul></div
+        ></section
+      >
+      <section class="card"
+        ><header
+          ><h2>Overdue loans</h2
+          ><button class="btn ghost sm" data-act="overdue">View all</button></header
+        >
+        <div class="body"
+          ><ul class="list">
+            @for (l of overdue; track l.id) {
+              <li
+                ><button class="who" data-act="cust" [attr.data-id]="l.cust"
+                  ><span class="av" [class.b]="avatarAlt(l.cust)" aria-hidden="true">{{
+                    initials(l.cust)
+                  }}</span
+                  ><span
+                    ><b>{{ customer(l.cust).name }}</b
+                    ><small>Loan {{ l.id }}</small></span
+                  ></button
+                ><div class="end num"
+                  ><b style="color: var(--red-ink)">{{ money(outstanding(l)) }}</b></div
+                ></li
+              >
+            } @empty {
+              <li class="muted">No overdue loans.</li>
+            }
+          </ul></div
+        ></section
+      ></div
+    >
+  </div></main
+>

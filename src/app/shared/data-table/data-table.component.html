@@ -1,0 +1,96 @@
+@if (state.rows.length) {
+  <div [class]="grid ? 'gv' : 'scroll'"
+    ><table
+      ><thead
+        ><tr>
+          @for (c of columns; track c.k) {
+            <th
+              [class.r]="c.r"
+              [attr.aria-sort]="
+                c.v && c.t
+                  ? state.sort === c.k
+                    ? state.dir > 0
+                      ? 'ascending'
+                      : 'descending'
+                    : 'none'
+                  : null
+              "
+            >
+              @if (c.v && c.t) {
+                <button data-act="sort" [attr.data-id]="tableId" [attr.data-k]="c.k"
+                  >{{ c.t
+                  }}<svg class="ic" aria-hidden="true">
+                    <use
+                      [attr.href]="
+                        '#i-' +
+                        (state.sort === c.k
+                          ? state.dir > 0
+                            ? 'arrow-up'
+                            : 'arrow-down'
+                          : 'chevrons-up-down')
+                      "
+                    /></svg
+                ></button>
+              } @else if (c.t) {
+                {{ c.t }}
+              } @else {
+                <span class="sr">Actions</span>
+              }
+            </th>
+          }
+        </tr></thead
+      >
+      <tbody>
+        @for (row of visibleRows; track row) {
+          <tr>
+            @for (c of columns; track c.k; let first = $first) {
+              <td
+                [class.r]="c.r"
+                [class.num]="c.r"
+                [class.nw]="c.nw"
+                [attr.data-l]="!first && c.t ? c.t : null"
+                ><ng-container
+                  [ngTemplateOutlet]="cell"
+                  [ngTemplateOutletContext]="{ $implicit: row, column: c.k, text: c.h ? c.h(row) : '' }"
+              /></td>
+            }
+          </tr>
+        }</tbody></table
+  ></div>
+  <div class="foot"
+    ><span class="num">{{ from + 1 }}–{{ from + visibleRows.length }} of {{ state.rows.length }}</span>
+    @if (pages.length > 1) {
+      <nav class="pages" aria-label="Pages"
+        ><button
+          data-act="page"
+          [attr.data-id]="tableId"
+          [attr.data-p]="state.page - 1"
+          [disabled]="!state.page"
+          aria-label="Previous page"
+          ><svg class="ic" aria-hidden="true"><use href="#i-chevron-left" /></svg
+        ></button>
+        @for (p of pages; track p) {
+          <button
+            data-act="page"
+            [attr.data-id]="tableId"
+            [attr.data-p]="p"
+            [attr.aria-current]="p === state.page ? 'page' : null"
+            >{{ p + 1 }}</button
+          >
+        }
+        <button
+          data-act="page"
+          [attr.data-id]="tableId"
+          [attr.data-p]="state.page + 1"
+          [disabled]="state.page === pages.length - 1"
+          aria-label="Next page"
+          ><svg class="ic" aria-hidden="true"><use href="#i-chevron-right" /></svg></button
+      ></nav>
+    }
+  </div>
+} @else {
+  <div class="empty"
+    ><svg class="ic" aria-hidden="true"><use href="#i-inbox" /></svg><b>{{ state.empty }}</b
+    ><span>{{ state.hint }}</span></div
+  >
+}

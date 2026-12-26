@@ -1,0 +1,101 @@
+<main class="view" id="view">
+  <section class="banner"
+    ><span class="hang"
+      ><svg class="ic" aria-hidden="true"><use href="#i-users" /></svg></span
+    ><div
+      ><h2>Customers</h2><p>{{ customers.length }} people in {{ areas.length }} areas</p></div
+    ><div class="actions"
+      ><button class="btn pri" data-act="cust-form"
+        ><svg class="ic" aria-hidden="true"><use href="#i-user-plus" /></svg>Add customer</button
+      ></div
+    ></section
+  ><section class="card">
+    <div class="tools"
+      ><div class="search"
+        ><svg class="ic" aria-hidden="true"><use href="#i-search" /></svg
+        ><input
+          type="search"
+          data-q="cust"
+          [value]="filters.q"
+          placeholder="Search name, phone or ID"
+          aria-label="Search name, phone or ID" /></div
+      ><select class="input" data-area="cust" aria-label="Area"
+        ><option value="">All areas</option>
+        @for (area of areas; track area) {
+          <option [selected]="filters.area === area">{{ area }}</option>
+        }</select
+      ><div class="table-actions actions"
+        ><div class="pop cols-pop"
+          ><button
+            class="btn line"
+            data-act="cols"
+            data-id="cust"
+            aria-expanded="false"
+            aria-controls="cols-cust"
+            ><svg class="ic" aria-hidden="true"><use href="#i-columns-3" /></svg>Columns</button
+          ><div class="menu" id="cols-cust" hidden></div
+        ></div>
+        <div class="pills view-sw" role="radiogroup" aria-label="View"
+          ><label
+            ><input
+              type="radio"
+              name="view-cust"
+              data-view="cust"
+              value=""
+              [checked]="!filters.grid"
+            /><svg class="ic" aria-hidden="true"><use href="#i-table-2" /></svg>Table</label
+          ><label
+            ><input
+              type="radio"
+              name="view-cust"
+              data-view="cust"
+              value="1"
+              [checked]="filters.grid"
+            /><svg class="ic" aria-hidden="true"><use href="#i-layout-grid" /></svg>Grid</label
+          ></div
+        ><button class="btn line" data-act="csv" data-id="cust"
+          ><svg class="ic" aria-hidden="true"><use href="#i-download" /></svg
+          ><span class="d-only">Export</span></button
+        ></div
+      ></div
+    ><div id="t-cust"
+      ><finplus-data-table tableId="cust" [cell]="cell" /><ng-template
+        #cell
+        let-row
+        let-column="column"
+        let-text="text"
+      >
+        @switch (column) {
+          @case ('n') {
+            <button class="who" data-act="cust" [attr.data-id]="row.id"
+              ><span class="av" [class.b]="isAlternate(row.id)" aria-hidden="true">{{
+                avatar(row.id)
+              }}</span
+              ><span
+                ><b>{{ person(row.id).name }}</b
+                ><small>{{ row.id }}</small></span
+              ></button
+            >
+          }
+          @case ('x') {
+            <div class="row-act">
+              @for (action of customerActions; track action.key) {
+                <button
+                  class="icon-btn"
+                  [attr.data-act]="action.key"
+                  [attr.data-id]="row.id"
+                  attr.aria-label="{{ action.label }} {{ row.name }}"
+                  [attr.data-tip]="action.label"
+                  ><svg class="ic" aria-hidden="true"><use [attr.href]="action.icon" /></svg
+                ></button>
+              }
+            </div>
+          }
+          @default {
+            {{ text }}
+          }
+        }
+      </ng-template></div
+    ></section
+  ></main
+>

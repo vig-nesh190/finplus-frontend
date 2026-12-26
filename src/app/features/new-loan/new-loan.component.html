@@ -1,0 +1,193 @@
+<main class="view" id="view">
+  <section class="banner"
+    ><span class="hang"
+      ><svg class="ic" aria-hidden="true"><use href="#i-file-plus" /></svg></span
+    ><div
+      ><h2>New loan</h2
+      ><p>Pick the customer, set the terms and check the instalment before you save.</p></div
+    ></section
+  ><form class="formcols" data-form="loan" novalidate>
+    <div class="stack">
+      <section class="card"
+        ><header
+          ><h2>Customer</h2
+          ><button type="button" class="btn ghost sm" data-act="cust-form"
+            ><svg class="ic" aria-hidden="true"><use href="#i-user-plus" /></svg>Add customer</button
+          ></header
+        >
+        <div class="body grid2"
+          ><div class="f" data-f="cust"
+            ><label for="f-cust">Customer <span class="req" aria-hidden="true">*</span></label
+            ><select class="input" id="f-cust" name="cust" aria-describedby="m-cust"
+              ><option value="">Choose a customer</option>
+              @for (customer of customers; track customer.id) {
+                <option [value]="customer.id">{{ customer.name }} ({{ customer.id }})</option>
+              }</select
+            ><span class="msg" id="m-cust" data-hint=""></span
+          ></div>
+          <div class="f" data-f="purpose"
+            ><label for="f-purpose">Purpose</label
+            ><select class="input" id="f-purpose" name="purpose"
+              ><option>Business</option
+              ><option>Family</option
+              ><option>Education</option
+              ><option>Medical</option
+              ><option>Other</option></select
+            ><span class="msg" id="m-purpose" data-hint=""></span></div></div
+      ></section>
+      <section class="card"
+        ><header><h2>Loan terms</h2></header
+        ><div class="body grid2">
+          <div class="f" data-f="amount"
+            ><label for="f-amount">Loan amount <span class="req" aria-hidden="true">*</span></label
+            ><div class="fix"
+              ><span>₹</span
+              ><input
+                class="input"
+                id="f-amount"
+                name="amount"
+                aria-describedby="m-amount"
+                type="number"
+                inputmode="numeric"
+                min="500"
+                value="10000" /></div
+            ><span class="msg" id="m-amount" data-hint=""></span
+          ></div>
+          <div class="f" data-f="rate"
+            ><label for="f-rate">Interest <span class="req" aria-hidden="true">*</span></label
+            ><div class="fix"
+              ><input
+                class="input"
+                id="f-rate"
+                name="rate"
+                aria-describedby="m-rate"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.5"
+                value="10"
+              /><span class="end">%</span></div
+            ><span class="msg" id="m-rate" data-hint="Flat, on the full loan"
+              >Flat, on the full loan</span
+            ></div
+          >
+          <div class="f"
+            ><span class="lab" id="lf">Repayment</span
+            ><div class="pills" role="radiogroup" aria-labelledby="lf"
+              ><label><input type="radio" name="freq" value="Daily" checked />Daily</label
+              ><label><input type="radio" name="freq" value="Weekly" />Weekly</label
+              ><label><input type="radio" name="freq" value="Monthly" />Monthly</label></div
+            ></div
+          >
+          <div class="f" data-f="n"
+            ><label for="f-n">Number of instalments <span class="req" aria-hidden="true">*</span></label
+            ><input
+              class="input"
+              id="f-n"
+              name="n"
+              aria-describedby="m-n"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              value="100" /><span class="msg" id="m-n" data-hint=""></span
+          ></div>
+          <div class="f" data-f="start"
+            ><label for="f-start"
+              >First instalment date <span class="req" aria-hidden="true">*</span></label
+            ><input
+              class="input"
+              id="f-start"
+              name="start"
+              aria-describedby="m-start"
+              type="date"
+              [value]="firstDate" /><span class="msg" id="m-start" data-hint=""></span
+          ></div>
+          <div class="f" data-f="fee"
+            ><label for="f-fee">Document charge</label
+            ><div class="fix"
+              ><span>₹</span
+              ><input
+                class="input"
+                id="f-fee"
+                name="fee"
+                aria-describedby="m-fee"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                value="0" /></div
+            ><span class="msg" id="m-fee" data-hint=""></span></div></div
+      ></section>
+      <section class="card"
+        ><header><h2>Guarantor and documents</h2></header
+        ><div class="body grid2">
+          <div class="f" data-f="gname"
+            ><label for="f-gname">Guarantor name</label
+            ><input
+              class="input"
+              id="f-gname"
+              name="gname"
+              aria-describedby="m-gname"
+              autocomplete="off"
+              placeholder="Full name" /><span class="msg" id="m-gname" data-hint=""></span
+          ></div>
+          <div class="f" data-f="gphone"
+            ><label for="f-gphone">Guarantor phone</label
+            ><input
+              class="input"
+              id="f-gphone"
+              name="gphone"
+              aria-describedby="m-gphone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="off"
+              placeholder="10-digit number" /><span class="msg" id="m-gphone" data-hint=""></span
+          ></div>
+          <div class="f" data-f="rel"
+            ><label for="f-rel">Relation</label
+            ><select class="input" id="f-rel" name="rel"
+              ><option>Family</option
+              ><option>Friend</option
+              ><option>Neighbour</option
+              ><option>Colleague</option></select
+            ><span class="msg" id="m-rel" data-hint=""></span
+          ></div>
+          <label class="drop full"
+            ><input class="sr" type="file" data-file accept="image/*,.pdf" multiple /><svg
+              class="ic"
+              aria-hidden="true"
+            >
+              <use href="#i-upload" /></svg
+            ><span
+              ><b>Upload ID proof</b><br /><span class="small muted" id="fileName"
+                >Photo or PDF</span
+              ></span
+            ></label
+          >
+          <div class="f full" data-f="notes"
+            ><label for="f-notes">Notes</label
+            ><textarea
+              class="input"
+              id="f-notes"
+              name="notes"
+              rows="3"
+              placeholder="Anything the collector should know"
+            ></textarea
+            ><span class="msg" id="m-notes" data-hint=""></span
+          ></div>
+          <label class="tick full"
+            ><input class="sw" type="checkbox" name="sms" checked />Send SMS receipt after every
+            payment</label
+          ></div
+        ></section
+      >
+    </div>
+    <aside class="sum" aria-live="polite"
+      ><h2>Repayment</h2><div id="sumBox"></div
+      ><div class="actions"
+        ><button class="btn pri lg"
+          ><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Create loan</button
+        ><button type="reset" class="btn glass">Clear form</button></div
+      ></aside
+    ></form
+  ></main
+>
